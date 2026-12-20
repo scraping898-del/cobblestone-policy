@@ -1,12 +1,12 @@
 import json
 import os
 import sys
-import urlib.request
+import urllib.request
 OWNER = os.environ["REPO_OWNER"]
 REPO = os.environ["REPO_NAME"]
 TOKEN = os.environ["GH_TOKEN"]
 with open("policy/branch_protection.json") as f:
-  policy = json.load()
+  policy = json.load(f)
 req = urllib.request.Request(
   f"https://api.github.com/repos/{OWNER}/{REPO}/rules/branches/main",
   headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json"},
@@ -21,7 +21,7 @@ if policy["require_pull_request"]:
     problems.append("pull_request rule is MISSING (policy requires a PR before merge)")
   else:
     want = policy["required_approving_review_count"]
-    got = rule["parameteres"][required_approving_review_count"]
+    got = rule["parameters"]["required_approving_review_count"]
     if got != want:
       problems.append(f"pull_request required_approving_review_count is {got}, policy says {want}")
 if policy["block_force_pushes"] and "non_fast_forward" not in live_by_type:
@@ -31,6 +31,6 @@ if problems:
     for p in problems:
       print(f" - {p}")
     sys.exit(1)
-  print(f"OK; live branch rules on {OWNER}/{REPO} main match policy/branch_protection.json")
+print(f"OK; live branch rules on {OWNER}/{REPO} main match policy/branch_protection.json")
       
       

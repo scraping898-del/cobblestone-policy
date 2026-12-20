@@ -15,11 +15,11 @@ jobs:
           GH_TOKEN: ${{ secrets.RULESET_TOKEN }}
           REPO_OWNER: ${{ github.repository_owner }}
           REPO_NAME: ${{ github.event.repository.name }}
-        run:
+        run: |
           if python3 scripts/check_policy.py > policy_report.txt 2>&1; then
-            status = 0
+            status=0
           else
-            status = 1
+            status=1
           fi
           cat policy_report.txt
           exit $status

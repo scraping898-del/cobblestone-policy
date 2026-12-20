@@ -1,0 +1,5 @@
+{
+  "require_pull_request": true,
+  "required_approving_review_count": 0,
+  "block_force_pushes": true
+}
